@@ -1,0 +1,98 @@
+* {
+    --black: #626262;
+    --white: #ffffff;
+    
+    --green: #77dd77;
+    --red: #ff6961;
+    --red-light: #ffb3ba;
+    --blue: #779ecb;
+    --pink: #ffb7ce;
+    
+    --gray-alpha25: rgba(25, 25, 25, 0.25);
+}
+
+body {
+    background-color: var(--white);
+    font-size: 15pt;
+}
+
+.stage {
+    position: relative;
+    border: 1px solid var(--black);
+    background-color: var(--green);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+}
+
+.border {
+    border: 1px solid var(--red);
+}
+
+#consoleLog {
+    width: 100%;
+    position: absolute;
+    flex-direction: column;
+    bottom: 15%;
+    height: 150px;
+    color: var(--green);
+}
+
+#consoleLog button {
+    height: 20px;
+    width: 100px;
+    border-radius: 50px;
+    border: 0px solid var(--green);
+    color: var(--green);
+    background-color: var(--black);
+    margin: 5px;
+}
+
+.console {
+    width: 400px;
+    height: 120px;
+    z-index: 1000;
+    border: 1px solid var(--green);
+    background-color: var(--gray-alpha25);
+    resize: none;
+    color: var(--green);
+}
+
+label {
+    font-weight: bolder;
+}
+
+canvas {
+    background-color: var(--black);
+}
+
+input {
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+.btn {
+    padding: 5px;
+    border-radius: 50px;
+}
+
+.titulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--black);
+}
+
+.menu-button {
+    padding: 1rem;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--black);
+}
+
+.invisible {
+    display: none;
+}
