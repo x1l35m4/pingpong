@@ -16,7 +16,6 @@ export default class Collision {
   }
   
   testCollisionWithObj(obj) {
-    let collide = false;
     const dx = (this.owner.px + this.owner.w / 2) - (obj.px + obj.w / 2);
     const dy = (this.owner.py + this.owner.h / 2) - (obj.py + obj.h / 2);
     const width = (this.owner.w + obj.w) / 2;
@@ -29,30 +28,20 @@ export default class Collision {
       if (crossWidth > crossHeight) {
         if (crossWidth > -crossHeight) {
           // Colisão no topo
-          this.owner.vy = 5//this.owner.vy+0.1;
-          //this.owner.y += 16;
+          this.owner.vy = 5
         } else {
           // Colisão na direita
-          this.owner.vx = -5//(this.owner.vx+0.1);
-          //this.owner.x += 16;
+          this.owner.vx = -5
         }
       } else {
         if (crossWidth > -crossHeight) {
           // Colisão na esquerda
-          this.owner.vx = 5//(this.owner.vx+0.1);
-          //this.owner.x -= 16;
+          this.owner.vx = 5
         } else {
           // Colisão embaixo
-          this.owner.vy = -5//(this.owner.vy+0.1);
-          //this.owner.y -= 16;
+          this.owner.vy = -5
         }
       }
-    }
-    
-    if(obj.pontos){
-      //console.log(obj);
-      obj.pontos++;
-      //console.log("collide: ", collide)
     }
   }
 }

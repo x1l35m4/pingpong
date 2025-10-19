@@ -42,7 +42,7 @@ export default class Player {
   }
   
   addPonto(ponto = 1) {
-    console.log("what?")
+    console.log("Player.addPonto");
     this.pontos += ponto;
   }
 }
