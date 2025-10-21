@@ -8,7 +8,7 @@ const GlobalVars = {
     stageHeight: 0,
     touchs1:{px:0, py:0},
     touchs2:{px:0, py:0},
-    console: document.querySelector("#console"),
+   /* console: document.querySelector("#console"),*/
 }
 
 // Inicializa as propriedades dependentes do DOM

@@ -4,6 +4,10 @@ import Player from './entities/Player.js';
 
 import Dividion from './entities/Division.js';
 
+let lastTime = performance.now();
+let frames = 0;
+let framesOld = 0;
+
 const cnv = document.querySelector("#cnv");
 const ctx = cnv.getContext("2d");
 let px = 0;
@@ -45,11 +49,12 @@ Dividion.group.push(new Dividion(
   0,
   0));
 
-
-function loop() {
+function loop(now) {
   ctx.clearRect(0, 0, cnv.width, cnv.height);
-  drawText("P1: "+Player.group[0].pontos, 10, 10)
-  drawText("P2: "+Player.group[1].pontos, 10, 420)
+  
+  drawText("P1: " + Player.group[0].pontos, 10, 10)
+  drawText("P2: " + Player.group[1].pontos, 10, 420)
+  
   Ball.group.forEach((ball) => {
     ball.update();
     ball.draw(ctx);
@@ -64,6 +69,15 @@ function loop() {
     dividion.update();
     dividion.draw(ctx);
   })
+  
+  frames++;
+  if (now - lastTime >= 1000) {
+    framesOld = frames;
+    frames = 0;
+    lastTime = now;
+  }
+  
+  drawText(`FPS: ${framesOld}`, 320, 8)
   window.requestAnimationFrame(loop)
 }
 loop();
@@ -86,22 +100,23 @@ cnv.addEventListener("touchmove", (evt) => {
       Player.group[1].px = gv.touchs2.px - Player.group[1].w / 2;
       //Player.group[1].py = gv.touchs2.py;
     }
-    
+    /*
     for (let touch of touches) {
       consoleLog(`
     clientX:${touch.clientX - rect.x} 
     clientY:${touch.clientY - rect.y}
     `);
-    }
+    }*/
   }
 }, true);
 
+/*
 consoleVisibleBtn.addEventListener("click", (evt) => {
   gv.console.classList.contains("invisible") ? evt.target.innerHTML = "ON" : evt.target.innerHTML = "OFF";
   gv.console.classList.toggle("invisible");
   //console.log(gv.console)
   
-})
+})*/
 
 function consoleLog(text = "") {
   gv.console.innerHTML += text;
