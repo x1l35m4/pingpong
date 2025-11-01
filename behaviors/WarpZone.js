@@ -4,8 +4,8 @@ import Player from '../entities/Player.js';
 export default class WarpZone {
   constructor(owner) {
     this.owner = owner;
-    this.goalCooldown = false; // impede pontos seguidos
-    //this.goalTimeout = null;
+    this.goalCooldown = false;
+    this.goalTimeout = null;
   }
 
   execute() {
@@ -27,11 +27,9 @@ export default class WarpZone {
 
   warpY() {
     if (this.owner.py < 0) {
-      console.log("WarpZone.warpY_p2++")
       this.addPonto(1)
       this.resetBall(5);
     } else if (this.owner.py + this.owner.h > gv.stageHeight) {
-      console.log("WarpZone.warpY_p1++")
       this.addPonto(0)
       this.resetBall(-5);
     }
@@ -46,17 +44,24 @@ export default class WarpZone {
   }
 
   resetBall(direction) {
-    console.log("goalCooldown:", this.goalCooldown);
     const time = Math.round(Math.random() * 5) * 1000;
+
+    if (this.goalTimeout){
+      clearTimeout(this.goalTimeout);
+      this.goalTimeout = null;
+    } 
+
+    this.goalCooldown = true;
 
     this.owner.py = gv.stageHeight / 2 - this.owner.h / 2;
     this.owner.px = gv.stageWidth / 2;
     this.owner.vy = 0;
-    setTimeout(() => {
+
+    this.goalTime = setTimeout(() => {
       this.owner.vy = direction;
       this.goalCooldown = false;
-      console.log("goalCooldown:", this.goalCooldown);
     }, time);
+
   }
 
   addPonto(playerId) {
